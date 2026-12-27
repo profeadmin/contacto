@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca gratuita | Profe Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=bosque1">
+<style>
+body{background:#fffcf6;color:#113934}
+header,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{padding-block:1.2rem;font-weight:600;font-size:.92rem}
+header a,.links a{color:#07584f;text-decoration:underline;text-underline-offset:4px}
+header strong{font:800 1.1rem Poppins,sans-serif;letter-spacing:-.03em}
+header strong span{color:#ac4123}
+.intro{background:radial-gradient(ellipse at 90% 10%,#197768,transparent 65%),#073f3c;padding:clamp(2rem,5vw,4rem) 0 2.4rem}
+h1{color:#fffaf0;font:800 clamp(2rem,5vw,3.6rem)/1.1 Poppins,sans-serif;letter-spacing:-.045em;margin:0 0 .8rem}
+h1 span{color:#ffb575}
+.intro p{color:#def2eb;margin:0 0 1.6rem}
+.tools{display:grid;grid-template-columns:2fr 1fr;max-width:850px}
+input,select{min-width:0;width:100%;border:none;border-radius:12px;padding:0 1rem;height:52px;font:1rem Inter,sans-serif;background:white;color:#143f3b}
+:focus-visible{outline:3px solid #ec8c32;outline-offset:3px}
+.row{margin:2rem 0 1.2rem}
+.row h2{font-size:1.2rem;margin:0}
+button{cursor:pointer;color:inherit;font:inherit;background:none;border:none}
+#clear{color:#95371c;text-decoration:underline}
+#catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:2.1rem 1.4rem;padding-bottom:4rem}
+.book{text-align:left;display:flex;flex-direction:column;align-items:start;min-width:0}
+.cover{width:100%;background:#efe8da;display:grid;place-items:center;aspect-ratio: .85;border-radius:14px;margin-bottom:.85rem;position:relative}
+.cover img{position:absolute;width:86%;height:85%;object-fit:contain;filter:drop-shadow(2px 6px 5px #10271f38);transition:transform .2s}
+.book:hover img{transform:translateY(-4px)}
+.book small{color:#984022;font-weight:600;font-size:.79rem}
+.book strong{font:600 1rem/1.36 Poppins,sans-serif;margin:.28rem 0}
+.author{font-size:.88rem;line-height:1.5;color:#4a5c56}
+dialog{border:none;border-radius:16px;margin:auto;width:min(1050px,96vw);max-width:96vw;max-height:96dvh;background:#fffcf6;color:#113934;padding:1rem}
+dialog::backdrop{background:#062925d9}
+dialog h2{font-size:1.08rem;margin:0;flex:1}
+dialog p{font-size:.9rem;margin:0 0 .6rem}
+dialog .row{margin:0 0 .5rem;flex-wrap:nowrap}
+#close{font-size:1.7rem;line-height:1;width:40px;height:40px;background:#eee8dc;border-radius:50%}
+.links{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;font-size:.9rem;margin:.4rem 0}
+.links .btn{color:white;text-decoration:none;padding:.8rem 1rem}
+iframe{width:100%;height:65vh;height:clamp(200px,calc(94dvh - 220px),78dvh);border:0;background:#263630;border-radius:8px;display:block}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:620px){
+ .tools{grid-template-columns:1fr;gap:.7rem}
+ #catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem .85rem}
+ .book strong{font-size:.9rem;overflow-wrap:anywhere}
+ header{font-size:.82rem;gap:.5rem}
+ .row h2{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<header class="container"><a href="index.html" aria-label="Volver a Profe Admin">← <strong>PROFE <span>ADMIN</span></strong></a>
+<a href="https://drive.google.com/drive/folders/1m8dg08In9Q_THFM6qgV56ud4acTfqEee?usp=sharing" target="_blank" rel="noopener">Aportar libros ↗</a></header>
+<main>
+<section class="intro">
+<div class="container">
+<h1>Biblioteca <span>gratuita</span></h1>
+<p>Elige una portada para leer el libro en Google Drive o descargar el PDF.</p>
+<div class="tools">
+<input type="search" id="query" placeholder="Buscar por título o autor" aria-label="Buscar por título o autor">
+<select id="area" aria-label="Área de conocimiento"><option value="">Todas las áreas</option></select>
+</div></div>
+</section>
+<div class="container">
+<div class="row"><h2 id="count" aria-live="polite"></h2><button id="clear" hidden>Ver todos</button></div>
+<div id="catalog"></div>
+<noscript>Activa JavaScript para consultar el catálogo o usa el enlace a la carpeta de Drive.</noscript>
+</div>
+</main>
+<dialog aria-labelledby="title">
+<div class="row"><h2 id="title"></h2><button id="close" aria-label="Cerrar lector">×</button></div>
+<p id="by"></p>
+<div class="links">
+<a class="btn btn-primary" id="download" target="_blank" rel="noopener">Descargar PDF ↓</a>
+<a id="view" target="_blank" rel="noopener">Abrir en Drive ↗</a>
+<a id="other" target="_blank" rel="noopener" hidden>Otra copia ↗</a>
+</div>
+<iframe title="Vista previa del PDF en Google Drive" allowfullscreen></iframe>
+</dialog>
+<script src="assets/js/libros.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const reader = document.querySelector('dialog');
+const frame = document.querySelector('iframe');
+const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const file = id => 'https://drive.google.com/file/d/' + id;
+function openBook(book) {
+  el('title').textContent = book.title;
+  el('by').textContent = book.author;
+  el('download').href = 'https://drive.google.com/uc?export=download&id=' + book.id;
+  el('view').href = file(book.id) + '/view';
+  el('other').hidden = !book.other;
+  if (book.other) el('other').href = file(book.other) + '/view';
+  frame.src = file(book.id) + '/preview';
+  reader.showModal();
+}
+el('close').onclick = () => reader.close();
+reader.onclose = () => frame.removeAttribute('src');
+for (const area of [...new Set(books.map(b=>b.area))].sort()) el('area').add(new Option(area,area));
+const cards = books.map(book => {
+  const card = document.createElement('button');
+  card.className = 'book';
+  card.innerHTML = '<span class="cover"><img loading="lazy" alt="" referrerpolicy="no-referrer"></span><small></small><strong></strong><span class="author"></span>';
+  const image = card.querySelector('img');
+  image.onerror = () => image.parentElement.textContent = 'Leer PDF ↗';
+  image.src = 'https://drive.google.com/thumbnail?id=' + book.id + '&sz=w400';
+  card.querySelector('small').textContent = book.area;
+  card.querySelector('strong').textContent = book.title;
+  card.querySelector('.author').textContent = book.author;
+  card.onclick = () => openBook(book);
+  return card;
+});
+function filter() {
+  const q = clean(el('query').value.trim());
+  const area = el('area').value;
+  const result = cards.filter((card,i) => (!area || books[i].area === area) && clean(books[i].title+' '+books[i].author).includes(q));
+  el('catalog').replaceChildren(...result);
+  el('count').textContent = result.length ? result.length + (result.length === 1 ? ' título' : ' títulos') : 'Sin resultados. Prueba con otro título o autor.';
+  el('clear').hidden = !q && !area;
+}
+el('query').oninput = el('area').onchange = filter;
+el('clear').onclick = () => {el('query').value = el('area').value = ''; filter(); el('query').focus();};
+filter();
+</script>
+</body>
+</html>
