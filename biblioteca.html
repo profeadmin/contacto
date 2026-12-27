@@ -16,7 +16,9 @@ header strong span{color:#ac4123}
 .intro{background:radial-gradient(ellipse at 90% 10%,#197768,transparent 65%),#073f3c;padding:clamp(2rem,5vw,4rem) 0 2.4rem}
 h1{color:#fffaf0;font:800 clamp(2rem,5vw,3.6rem)/1.1 Poppins,sans-serif;letter-spacing:-.045em;margin:0 0 .8rem}
 h1 span{color:#ffb575}
-.intro p{color:#def2eb;margin:0 0 1.6rem}
+.intro p{color:#def2eb;margin:0 0 1.3rem;max-width:720px}
+.intro .contribute{margin:1.25rem 0 0;border-left:3px solid #ffb575;padding-left:1rem;font-size:.95rem;max-width:850px}
+.contribute a{color:#ffca94;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .tools{display:grid;grid-template-columns:2fr 1fr;max-width:850px}
 input,select{min-width:0;width:100%;border:none;border-radius:12px;padding:0 1rem;height:52px;font:1rem Inter,sans-serif;background:white;color:#143f3b}
 :focus-visible{outline:3px solid #ec8c32;outline-offset:3px}
@@ -58,11 +60,13 @@ body:has(dialog[open]){overflow:hidden}
 <section class="intro">
 <div class="container">
 <h1>Biblioteca <span>gratuita</span></h1>
-<p>Elige una portada para leer el libro en Google Drive o descargar el PDF.</p>
+<p>Busca por título, autor o área. Pulsa una portada para leer el libro en línea o descargar gratis el PDF. Los archivos de la biblioteca son de solo lectura.</p>
 <div class="tools">
 <input type="search" id="query" placeholder="Buscar por título o autor" aria-label="Buscar por título o autor">
 <select id="area" aria-label="Área de conocimiento"><option value="">Todas las áreas</option></select>
-</div></div>
+</div>
+<p class="contribute"><strong>¿Quieres compartir un libro?</strong> <a href="https://drive.google.com/drive/folders/19hz0aKaZCT5vB6vaPkLvY2wnRkfFPzGx?usp=sharing" target="_blank" rel="noopener">Sube tu PDF a la carpeta de aportes ↗</a>. Revisamos cada aporte antes de publicarlo en la biblioteca. Comparte solo libros que tengas permiso para distribuir.</p>
+</div>
 </section>
 <div class="container">
 <div class="row"><h2 id="count" aria-live="polite"></h2><button id="clear" hidden>Ver todos</button></div>
