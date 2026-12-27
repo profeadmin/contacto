@@ -106,6 +106,43 @@
             .schools { grid-template-columns: 1fr; gap: .75rem; }
             .schools summary { font-size: .94rem; padding: .85rem; gap: .7rem; }
         }
+        .updates { max-width: 540px; margin: 2rem auto 0; scroll-margin-top: 110px; }
+        .updates summary {
+            display: flex;
+            width: fit-content;
+            margin: auto;
+            list-style: none;
+            white-space: normal;
+            text-align: center;
+            cursor: pointer;
+        }
+        .updates summary::-webkit-details-marker { display: none; }
+        .updates[open] summary i { transform: rotate(180deg); }
+        .updates form {
+            margin-top: 1.25rem;
+            padding: clamp(1rem, 4vw, 2rem);
+            background: white;
+            border: 1px solid #dedff6;
+            border-radius: 22px;
+            box-shadow: 0 10px 32px #30236a10;
+            display: grid;
+            gap: 1rem;
+            color: #192444;
+        }
+        .updates label { font-size: .94rem; font-weight: 600; }
+        .updates input:not([type=checkbox]) {
+            display: block;
+            margin-top: .35rem;
+            border-radius: 10px;
+            border: 1px solid #adb9d0;
+            padding: .8rem;
+            width: 100%;
+            font: 1rem Inter, sans-serif;
+        }
+        .updates .consent { display: flex; gap: .7rem; font-weight: 400; }
+        .updates input[type=checkbox] { flex: none; width: 18px; height: 18px; margin-top: .2rem; accent-color: #6438d9; }
+        .updates small { text-align: center; color: #475569; }
+        .updates small a { color: #5930ac; text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -443,6 +480,29 @@
                 </ul>
             </details>
         </div>
+        <details class="updates" id="novedades">
+            <summary class="btn btn-primary">Quiero recibir novedades de la plataforma <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+            <form action="https://formsubmit.co/sebastian.perez.piedrahita@correounivalle.edu.co" method="post" aria-labelledby="updates-title">
+                <h3 id="updates-title">Avísame cuando se lance la plataforma</h3>
+                <input type="hidden" name="_subject" value="Profe Admin | Solicitud de novedades de la plataforma">
+                <input type="hidden" name="_template" value="table">
+                <label>Nombre completo
+                    <input name="Nombre" autocomplete="name" required maxlength="100" pattern=".*\S.*">
+                </label>
+                <label>Correo electrónico
+                    <input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="nombre@ejemplo.com">
+                </label>
+                <label>Número de WhatsApp con indicativo de país
+                    <input type="tel" name="WhatsApp" autocomplete="tel" required maxlength="24" pattern="\+?(?:[0-9] ?){7,15}" title="Escribe entre 7 y 15 dígitos, con el indicativo de país. Puedes usar espacios." placeholder="+57 300 123 4567">
+                </label>
+                <label class="consent">
+                    <input type="checkbox" name="Autorización" value="Acepto recibir novedades de la plataforma por correo y WhatsApp" required>
+                    Autorizo a Profe Admin a usar mis datos para enviarme novedades de la plataforma por correo y WhatsApp.
+                </label>
+                <button class="btn btn-primary" type="submit">Enviar solicitud <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                <small><a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> procesa el envío de tus datos a Profe Admin.</small>
+            </form>
+        </details>
     </div>
 </section>
 
