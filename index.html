@@ -501,7 +501,59 @@
                 </label>
                 <button class="btn btn-primary" type="submit">Enviar solicitud <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
                 <small><a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> procesa el envío de tus datos a Profe Admin.</small>
+                <p role="status" style="overflow-wrap:anywhere" hidden></p>
+                <div hidden style="overflow-wrap:anywhere">
+                    <a style="color:#5930ac;text-decoration:underline" href="#">Abrir mi aplicación de correo</a>
+                    <p>Revisa el mensaje y pulsa «Enviar». Si no se abre, envía tu nombre, correo y WhatsApp a sebastian.perez.piedrahita@correounivalle.edu.co para solicitar novedades.</p>
+                </div>
             </form>
+            <script>
+                const updatesForm = document.querySelector('#novedades form');
+                const notice = updatesForm.querySelector('[role=status]');
+                const alternative = notice.nextElementSibling;
+                updatesForm.addEventListener('input', () => {
+                    alternative.hidden = true;
+                    notice.hidden = true;
+                });
+                updatesForm.addEventListener('submit', async event => {
+                    event.preventDefault();
+                    const data = new FormData(updatesForm);
+                    const button = updatesForm.querySelector('button');
+                    button.disabled = true;
+                    alternative.hidden = true;
+                    notice.hidden = false;
+                    notice.textContent = 'Enviando solicitud…';
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 10000);
+                    try {
+                        const response = await fetch(updatesForm.action.replace('.co/', '.co/ajax/'), {
+                            method: 'POST', body: data, headers: { Accept: 'application/json' },
+                            signal: controller.signal
+                        });
+                        const result = await response.json();
+                        if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message)) {
+                            throw new Error('Sin confirmación');
+                        }
+                        updatesForm.reset();
+                        notice.textContent = 'FormSubmit aceptó tu solicitud. ¡Gracias por tu interés!';
+                    } catch {
+                        notice.textContent = 'No pudimos confirmar el envío. Puedes enviar tu solicitud por correo.';
+                        alternative.hidden = false;
+                    } finally {
+                        clearTimeout(timer);
+                        button.disabled = false;
+                    }
+                });
+                alternative.querySelector('a').addEventListener('click', event => {
+                    event.preventDefault();
+                    if (!updatesForm.reportValidity()) return;
+                    const body = Array.from(new FormData(updatesForm))
+                        .filter(([key]) => !key.startsWith('_'))
+                        .map(([key, value]) => key + ': ' + value).join('\r\n');
+                    const recipient = new URL(updatesForm.action).pathname.slice(1);
+                    location.href = 'mailto:' + recipient + '?subject=Novedades%20de%20Profe%20Admin&body=' + encodeURIComponent(body);
+                });
+            </script>
         </details>
     </div>
 </section>
