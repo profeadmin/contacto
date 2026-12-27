@@ -1,5 +1,386 @@
 const books = [
   {
+    "title": "Manual de prácticas de administración pecuaria",
+    "author": "Iliana del Carmen Daniel Rentería",
+    "area": "Administración",
+    "id": "1k9kjax6NjDtpGwODoq0yhpjHCjK_m4js"
+  },
+  {
+    "title": "Dirección de marketing. Gestión estratégica y operativa del mercado",
+    "author": "Jean-Jacques Lambin, Carlo Gallucci y Carlos Sicurello",
+    "area": "Marketing",
+    "id": "1ey_MK1iAqQTwZogbu8bQjhqKdRf8TTMC"
+  },
+  {
+    "title": "Gestión empresarial para agronegocios",
+    "author": "Universidad Católica Santo Toribio de Mogrovejo",
+    "area": "Administración",
+    "id": "13rsgmC8No5AlMvbcVQepKE_3ZUa3gOhK"
+  },
+  {
+    "title": "Negocios internacionales. Competencia en el mercado global",
+    "author": "Charles W. L. Hill",
+    "area": "Negocios internacionales",
+    "id": "1FVa8vWqDo8u9X-cVZi9H3aCaDDLk2PUU"
+  },
+  {
+    "title": "Comercio exterior en Colombia. Política, instituciones, costos y resultados",
+    "author": "Jorge García García, Enrique Montes Uribe y Javier Giraldo Salazar (editores)",
+    "area": "Negocios internacionales",
+    "id": "1xaHEvbFz7ZekEGZccVp9Zpu5MOT4IFyH"
+  },
+  {
+    "title": "La administración pública",
+    "author": "Allan R. Brewer-Carías",
+    "area": "Administración pública",
+    "id": "1vhIK-znX9RGKqTH3yHBDAQB6-LuyJQrx"
+  },
+  {
+    "title": "Fundamentos de ingeniería industrial",
+    "author": "Constanza Montoya Restrepo",
+    "area": "Operaciones y calidad",
+    "id": "1wwfkdUiYav_Ufm7pfjj90mgcYq5VaHnO"
+  },
+  {
+    "title": "Administración básica I",
+    "author": "Arturo Díaz Alonso",
+    "area": "Administración",
+    "id": "18E-TGF1-W3iBhjzgO-cE7Ffr1BH8ghNg"
+  },
+  {
+    "title": "Matemáticas para administración y economía",
+    "author": "Ernest F. Haeussler Jr., Richard S. Paul y Richard J. Wood",
+    "area": "Matemáticas y estadística",
+    "id": "1Ve89IJqdmj2QCZvEie3Es1_j-GSa_TI3"
+  },
+  {
+    "title": "Contabilidad básica general. Libro I",
+    "author": "Sara Inés Ayala Cárdenas y Guillermo Fino Serrano",
+    "area": "Finanzas",
+    "id": "15-JmFZ9g7jqIQcvxpyqWPh7H_bf8zpRA"
+  },
+  {
+    "title": "Economía. Principios y aplicaciones",
+    "author": "Francisco Mochón y Víctor Beker",
+    "area": "Economía",
+    "id": "1kJ6tqbX016qzD9c3g3Rf0ZxAgzewWjsc"
+  },
+  {
+    "title": "Estrategia de marketing",
+    "author": "O. C. Ferrell y Michael D. Hartline",
+    "area": "Marketing",
+    "id": "1g-roYcFKfuusAhlJZ3LHe1vvSANgrITY"
+  },
+  {
+    "title": "Administración de recursos humanos. Enfoque latinoamericano",
+    "author": "Gary Dessler y Ricardo Varela",
+    "area": "Talento humano",
+    "id": "1AjDn03k1aJ1IfNiRTDrnht4oOZj_uDdQ"
+  },
+  {
+    "title": "Administración · 10.ª ed.",
+    "author": "Stephen P. Robbins y Mary Coulter",
+    "area": "Administración",
+    "id": "1rxspnM7SkYyNKT9VI5QtWq468p8xt_tY"
+  },
+  {
+    "title": "Administración y gerencia en salud",
+    "author": "Viviana Paola Patiño Zambrano y otros",
+    "area": "Administración",
+    "id": "1GJSj6z8jTjxy2EQUpo89rTARdMhzst4j"
+  },
+  {
+    "title": "Administración moderna",
+    "author": "Agustín Reyes Ponce",
+    "area": "Administración",
+    "id": "14hdUdvglZ5cSmBY41ZE_zrTxdeIZjp7f",
+    "cover": "assets/portadas/reyes.jpg"
+  },
+  {
+    "title": "Administración de los sistemas de información",
+    "author": "Effy Oz",
+    "area": "Administración",
+    "id": "1ZYtP4_gQTkZzG26V1-9aT9c_zWzKiwCk"
+  },
+  {
+    "title": "La gestión del conocimiento",
+    "author": "Daisy Yolima Farfán Buitrago y Manuel Alfonso Garzón Castrillón",
+    "area": "Talento humano",
+    "id": "1jXQKDrdIW-ytl9X9gwlM40JabtL62yDr"
+  },
+  {
+    "title": "Administración de recursos humanos · 5.ª ed.",
+    "author": "Idalberto Chiavenato",
+    "area": "Talento humano",
+    "id": "1eNDCyQFuIXE_KG0uXOtZljVL2jtoeJJ7"
+  },
+  {
+    "title": "Contabilidad básica · 4.ª ed.",
+    "author": "Joaquín A. Moreno Fernández",
+    "area": "Finanzas",
+    "id": "1o0ZyW5XFZ5Uf6GJcVcyG5Zz36sbRWnVg"
+  },
+  {
+    "title": "Diseño y evaluación de proyectos. Una herramienta para el fortalecimiento institucional",
+    "author": "Nelson Ortiz Pinilla",
+    "area": "Estrategia",
+    "id": "1YFKWfTVu8IFkau-vv8Hir5Dqz89m4eyp"
+  },
+  {
+    "title": "Guía práctica del benchmarking",
+    "author": "Antonio Valls Roig",
+    "area": "Estrategia",
+    "id": "1bkp8ymmB1CpQpw4gLzefUc5VAW4YCJzy"
+  },
+  {
+    "title": "Economía I",
+    "author": "Universidad Nacional Autónoma de Nicaragua",
+    "area": "Economía",
+    "id": "1oovxF47cz8TSZmdQWQhuFdOvRk3I_tyY"
+  },
+  {
+    "title": "Estadística aplicada a los negocios y la economía",
+    "author": "Douglas Lind, William Marchal y Samuel Wathen",
+    "area": "Matemáticas y estadística",
+    "id": "10QCoy2k8fGiUDLuTQ4gXuLS5n5_t1jg_"
+  },
+  {
+    "title": "Estadística para administración y economía · 10.ª ed.",
+    "author": "David Anderson, Dennis Sweeney y Thomas Williams",
+    "area": "Matemáticas y estadística",
+    "id": "1vTPfCEVpnUQs-BfgCRhTrYgWOckhm5k6"
+  },
+  {
+    "title": "Estadística para administración y dirección de empresas",
+    "author": "Ángel Muñoz Alamillos, Juan Antonio Vicente Virseda y Azahara Muñoz Martínez",
+    "area": "Matemáticas y estadística",
+    "id": "1LS7IigEm9gI3sNtO8uYCciOq3BLj0Gbb"
+  },
+  {
+    "title": "Estadística para administración y economía · 7.ª ed.",
+    "author": "Richard I. Levin y David S. Rubin",
+    "area": "Matemáticas y estadística",
+    "id": "1jbaMz8-GHKBL7-EsiwNBIApcjbxmZGZr"
+  },
+  {
+    "title": "Estrategia y planificación estratégica",
+    "author": "Luis Castellanos",
+    "area": "Estrategia",
+    "id": "1hjXgKxw0oiBDWB9SGiGGZSFZkns74zvt"
+  },
+  {
+    "title": "Evaluación organizacional. Marco para mejorar el desempeño",
+    "author": "Charles Lusthaus y otros",
+    "area": "Estrategia",
+    "id": "1hQ3SCT_M7HYVPY21AfHCLfhhVrOqm6r_"
+  },
+  {
+    "title": "Fundamentos de marketing · 14.ª ed.",
+    "author": "William Stanton, Michael Etzel y Bruce Walker",
+    "area": "Marketing",
+    "id": "1kOM3A1cJ5TDLcc2Rf0pK8LrLLX10512H"
+  },
+  {
+    "title": "Fundamentos de economía",
+    "author": "Marcela Astudillo Moya",
+    "area": "Economía",
+    "id": "197RmxuIpG5MHZw6usa6vgef6-N-LcQrZ"
+  },
+  {
+    "title": "Guía integral de administración pública en Colombia",
+    "author": "Carlos Alberto Cano Plata",
+    "area": "Administración pública",
+    "id": "1UVMfabwXIHeSPi5-zU3s4ZqQieLNZuHU"
+  },
+  {
+    "title": "Introducción a la investigación de operaciones · 9.ª ed.",
+    "author": "Frederick S. Hillier y Gerald J. Lieberman",
+    "area": "Operaciones y calidad",
+    "id": "1sTl4f_S8Sk-xHEJQeE7scPaEJrddNRsm"
+  },
+  {
+    "title": "Introducción a la administración de las organizaciones",
+    "author": "César A. Bernal Torres",
+    "area": "Administración",
+    "id": "1-tEMy1feeoMn950M7WQOeQ6VufVKRSMS"
+  },
+  {
+    "title": "Introducción a la gestión y administración en las organizaciones",
+    "author": "Federico Marco y Héctor Aníbal Loguzzo",
+    "area": "Administración",
+    "id": "1nTRUkwbJd9i2GaMNWnzGJH6NU5TrMafV"
+  },
+  {
+    "title": "Investigación de operaciones · 9.ª ed.",
+    "author": "Hamdy A. Taha",
+    "area": "Operaciones y calidad",
+    "id": "136okEreJlAiTUkSxNwKesRSzLrnS_P1O"
+  },
+  {
+    "title": "Publicidad, promoción y comunicación integral en marketing",
+    "author": "Kenneth E. Clow y Donald Baack",
+    "area": "Marketing",
+    "id": "1HFi70qoH6Q2pZxMyIvkJo6WbAo5X-GgB"
+  },
+  {
+    "title": "La responsabilidad social de la empresa en América Latina. Manual de gestión",
+    "author": "Antonio Vives y Estrella Peinado-Vara (editores)",
+    "area": "Estrategia",
+    "id": "1iW8chL41jbRb82lWvU-DZLIQ8QnkOoAE"
+  },
+  {
+    "title": "Administración · 6.ª ed.",
+    "author": "James A. F. Stoner, R. Edward Freeman y Daniel R. Gilbert Jr.",
+    "area": "Administración",
+    "id": "1TfzV0mRuv9ZI7rVr2pBKY1TILWFWen21",
+    "cover": "assets/portadas/stoner.jpg"
+  },
+  {
+    "title": "Matemáticas aplicadas a la ingeniería y administración",
+    "author": "Nilo Alfredo Poveda Cisneros, Heriberto Rolán Medina Franco y Bolívar Rosendo Duchi Ortega",
+    "area": "Matemáticas y estadística",
+    "id": "1no8D4aADzIH4CYm4bp_cZMYSreXtlxgT"
+  },
+  {
+    "title": "Administración en los servicios de salud",
+    "author": "Martha Narcisa Mazacón Gómez y otros",
+    "area": "Administración",
+    "id": "1tiDPaVJQZ3FDb8tkimx2Yw7oMmrDK8lo"
+  },
+  {
+    "title": "Investigación de operaciones",
+    "author": "Samuel Hidalgo",
+    "area": "Operaciones y calidad",
+    "id": "15-DrYJpk_hcMyrPwikhOlijxgcr_qGUm"
+  },
+  {
+    "title": "Kleppner. Publicidad",
+    "author": "J. Thomas Russell, W. Ronald Lane y Karen Whitehill King",
+    "area": "Marketing",
+    "id": "15DRlkZ_kF6DPqySzZJfcWSl8P-Vov1-o"
+  },
+  {
+    "title": "Manual de trabajo en equipo",
+    "author": "Robert S. Winter",
+    "area": "Talento humano",
+    "id": "1MO8UiHnXOR-yqt0rPBxvny0jUhHnF4q_"
+  },
+  {
+    "title": "Matemáticas aplicadas",
+    "author": "Corporación Universitaria del Caribe (CECAR)",
+    "area": "Matemáticas y estadística",
+    "id": "1AMbHu21S9YFrgwXSFwFXzjIU2A5cUJbe"
+  },
+  {
+    "title": "Matemáticas aplicadas a la economía y los negocios",
+    "author": "Anita Dora Medina Bailón y otros",
+    "area": "Matemáticas y estadística",
+    "id": "1DVoVR93QdGv1pMVbnYnCNpYnS2DsvNlK"
+  },
+  {
+    "title": "Matemáticas aplicadas a la administración y a la economía · 5.ª ed.",
+    "author": "Jagdish C. Arya y Robin W. Lardner",
+    "area": "Matemáticas y estadística",
+    "id": "1Q8cTa_invlgjB_8ZhUTf1wjkLhigVGUu"
+  },
+  {
+    "title": "Ingeniería industrial. Métodos, estándares y diseño del trabajo",
+    "author": "Benjamin W. Niebel y Andris Freivalds",
+    "area": "Operaciones y calidad",
+    "id": "1gpREpbD6uabTNe3G_fHt_e4XpsKh2bY0"
+  },
+  {
+    "title": "Economía, teoría y política",
+    "author": "Francisco Mochón",
+    "area": "Economía",
+    "id": "1ePtX0gQc6v43X2M6WRP8ucUu-H5x8Dxi"
+  },
+  {
+    "title": "Administración agropecuaria",
+    "author": "Universidad Nacional Agraria",
+    "area": "Administración",
+    "id": "1gdv3mR_z0YYn9HDqvQhghn1nMSj67JqN"
+  },
+  {
+    "title": "Planeación estratégica y la creación de valor en las organizaciones",
+    "author": "Jairo Cedeño Pinargote y otros",
+    "area": "Estrategia",
+    "id": "1bXbuAqSWMypx04WJOvHDeKm1eSX9SSXh"
+  },
+  {
+    "title": "Ingeniería industrial. Métodos de trabajo, tiempos y su aplicación a la planificación y a la mejora continua",
+    "author": "José Agustín Cruelles Ruiz",
+    "area": "Operaciones y calidad",
+    "id": "1Z5o3uIRgmzRxhVwgemtqmZgieKNhUhRJ"
+  },
+  {
+    "title": "Administración. Teorías, autores, fases y reflexiones",
+    "author": "Jorge Eliécer Prieto Herrera e Ingrid Therán Barrios",
+    "area": "Administración",
+    "id": "1e4hOcmJN2vVUUBqSRbkX0llAWAsHpd4_"
+  },
+  {
+    "title": "Principios básicos de administración",
+    "author": "Jesús Bernal Magaña",
+    "area": "Administración",
+    "id": "1GNAhyYSML1Tn5wHrB1pOcBbReC14AUqM"
+  },
+  {
+    "title": "Principios de economía",
+    "author": "Gabriela Ertola Navajas y Federico Sturzenegger",
+    "area": "Economía",
+    "id": "1qEiUg0TIRTTFGmwp0AcLfiKixJrlfpLr"
+  },
+  {
+    "title": "Principios de administración pública",
+    "author": "Omar Guerrero",
+    "area": "Administración pública",
+    "id": "17CuWYOrp6W78y5pquBqvxlSMh7ut6AF2"
+  },
+  {
+    "title": "Matemáticas para administración y economía",
+    "author": "Ernest F. Haeussler Jr. y Richard S. Paul",
+    "area": "Matemáticas y estadística",
+    "id": "1QO2wQsCvg3foQrunRLxvXExX3J9HQTDj"
+  },
+  {
+    "title": "Negocios internacionales",
+    "author": "Adolfo Rivera Castillo",
+    "area": "Negocios internacionales",
+    "id": "1yMoqw505hfFHX4QfAlGrbSHLwkhZzkrK"
+  },
+  {
+    "title": "Formulación y evaluación de proyectos",
+    "author": "Óscar E. Narváez Martínez",
+    "area": "Estrategia",
+    "id": "1AFivkT4EsRV48agDjVPP3qddpfz2Uckk"
+  },
+  {
+    "title": "Economía. Principios e instrumentos",
+    "author": "Arthur O’Sullivan y Steven M. Sheffrin",
+    "area": "Economía",
+    "id": "1u-JRJTGbRQ2ywEHbgiCoULOdDu4geGO2"
+  },
+  {
+    "title": "Cuadernos de derecho administrativo I. La administración pública",
+    "author": "Guillermo Alejandro Ochoa Rodríguez",
+    "area": "Administración pública",
+    "id": "10fyD07rkITwM-tkSeLRdx9-BTOpJ03UK"
+  },
+  {
+    "title": "Comercio exterior. Materia y ejercicios",
+    "author": "Ricardo Bustillo",
+    "area": "Negocios internacionales",
+    "id": "1LQgJCbNSmTY1OEML2IdZhznzQtS88ULV"
+  },
+  {
+    "title": "Mejore su negocio. El recurso humano y la productividad",
+    "author": "Organización Internacional del Trabajo",
+    "area": "Talento humano",
+    "id": "15X4JmJkRbbTTLCtjdsYq1Pzs388h4D4l",
+    "other": "1SXuX7DNRMcK1mZvFr3Zn83lZINk1TMBQ"
+  },
+  {
     "title": "La quinta disciplina",
     "author": "Peter Senge",
     "area": "Administración",

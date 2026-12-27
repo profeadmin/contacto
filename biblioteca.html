@@ -80,7 +80,7 @@ body:has(dialog[open]){overflow:hidden}
 </div>
 <iframe title="Vista previa del PDF en Google Drive" allowfullscreen></iframe>
 </dialog>
-<script src="assets/js/libros.js"></script>
+<script src="assets/js/libros.js?v=121"></script>
 <script>
 const el = id => document.getElementById(id);
 const reader = document.querySelector('dialog');
@@ -106,7 +106,7 @@ const cards = books.map(book => {
   card.innerHTML = '<span class="cover"><img loading="lazy" alt="" referrerpolicy="no-referrer"></span><small></small><strong></strong><span class="author"></span>';
   const image = card.querySelector('img');
   image.onerror = () => image.parentElement.textContent = 'Leer PDF ↗';
-  image.src = 'https://drive.google.com/thumbnail?id=' + book.id + '&sz=w400';
+  image.src = book.cover || 'https://drive.google.com/thumbnail?id=' + book.id + '&sz=w400';
   card.querySelector('small').textContent = book.area;
   card.querySelector('strong').textContent = book.title;
   card.querySelector('.author').textContent = book.author;
