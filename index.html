@@ -14,6 +14,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .hero-visual.library {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+            min-height: auto;
+            transform: none;
+        }
+        .library svg {
+            width: min(100%, 400px);
+            filter: drop-shadow(0 10px 10px #45248120);
+        }
+        .library p {
+            max-width: 360px;
+            color: #475569;
+            line-height: 1.6;
+            font-size: .95rem;
+        }
+        .library .btn { white-space: normal; max-width: 100%; }
+    </style>
 </head>
 <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -69,55 +89,47 @@
                 <span>WhatsApp Business:</span> <strong>+57 318 033 52 55</strong>
             </p>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-            <div class="hero-card hero-card-main">
-                <div class="hero-card-top">
-                    <span class="dots"><i></i><i></i><i></i></span>
-                    <span>Profe Admin</span>
-                </div>
-                <div class="hero-card-body">
-                    <div class="hero-module">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                        <div>
-                            <div class="hm-title">Clases</div>
-                            <div class="hm-sub">Aprende a tu ritmo</div>
-                        </div>
-                    </div>
-                    <div class="hero-module">
-                        <i class="fa-solid fa-comments"></i>
-                        <div>
-                            <div class="hm-title">Asesorías</div>
-                            <div class="hm-sub">Acompañamiento personalizado</div>
-                        </div>
-                    </div>
-                    <div class="hero-module">
-                        <i class="fa-solid fa-screwdriver-wrench"></i>
-                        <div>
-                            <div class="hm-title">Herramientas</div>
-                            <div class="hm-sub">Soluciones prácticas</div>
-                        </div>
-                    </div>
-                    <div class="hero-module">
-                        <i class="fa-solid fa-chart-line"></i>
-                        <div>
-                            <div class="hm-title">Análisis</div>
-                            <div class="hm-sub">Mejora continua</div>
-                        </div>
-                    </div>
-                    <div class="chart-bars">
-                        <i style="--h:55%"></i>
-                        <i style="--h:78%"></i>
-                        <i style="--h:62%"></i>
-                        <i style="--h:92%"></i>
-                        <i style="--h:70%"></i>
-                        <i style="--h:86%"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-chip chip-1"><i class="fa-solid fa-graduation-cap"></i> Clases personalizadas</div>
-            <div class="hero-chip chip-2"><i class="fa-solid fa-screwdriver-wrench"></i> Herramientas digitales</div>
-            <div class="hero-chip chip-3"><i class="fa-solid fa-comments"></i> Acompañamiento cercano</div>
-        </div>
+        <aside class="hero-visual library" aria-label="Biblioteca de administración">
+            <svg viewBox="0 0 400 210" aria-hidden="true">
+                <defs>
+                    <linearGradient id="spine">
+                        <stop stop-color="#281750" stop-opacity=".24"/>
+                        <stop offset=".23" stop-color="white" stop-opacity=".2"/>
+                        <stop offset="1" stop-color="#281750" stop-opacity=".12"/>
+                    </linearGradient>
+                    <g id="book">
+                        <rect width="32" height="140" rx="4" fill="currentColor"/>
+                        <rect width="32" height="140" rx="4" fill="url(#spine)"/>
+                        <path d="M4 13H28M4 18H28M4 126H28" stroke="#fff2cc" stroke-width="2"/>
+                        <rect x="10" y="33" width="12" height="43" rx="3" fill="white" opacity=".8"/>
+                    </g>
+                    <g id="stacked">
+                        <path d="M110 2H12Q1 2 1 13T12 24H110" fill="#fff8e9" stroke="currentColor" stroke-width="5"/>
+                        <path d="M12 10H106M12 16H106" stroke="#e7d5bf"/>
+                    </g>
+                </defs>
+                <circle cx="200" cy="94" r="87" fill="#ddd6fe" opacity=".52"/>
+                <path fill="#a78bfa" d="M42 22l4 12 12 4-12 4-4 12-4-12-12-4 12-4zm197 29 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+                <use href="#book" transform="translate(31 69) scale(.85 .8)" color="#159f98"/>
+                <use href="#book" x="59" y="41" color="#6438d9"/>
+                <use href="#book" transform="translate(92 55) scale(1.15 .9)" color="#397ced"/>
+                <use href="#book" transform="translate(130 83) scale(.8 .7)" color="#f79922"/>
+                <use href="#book" transform="translate(156 66) rotate(-16) scale(1 .86)" color="#8652e5"/>
+                <use href="#stacked" x="247" y="155" color="#4732ac"/>
+                <use href="#stacked" x="235" y="128" color="#209fbc"/>
+                <use href="#stacked" x="243" y="101" color="#9861ec"/>
+                <path fill="#078572" d="M298 69Q249 64 251 27Q290 30 298 69M298 69Q309 23 348 25Q342 60 298 69"/>
+                <path fill="#35bc91" d="M298 72Q272 36 296 6Q322 35 298 72"/>
+                <path fill="#ffad43" d="M270 65H326L319 95Q318 101 310 101H286Q278 101 277 95Z"/>
+                <rect x="266" y="60" width="64" height="11" rx="5" fill="#ffca74"/>
+                <rect x="9" y="181" width="382" height="16" rx="7" fill="#6544bb"/>
+                <rect x="9" y="181" width="382" height="7" rx="3" fill="#a78bfa"/>
+            </svg>
+            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1m8dg08In9Q_THFM6qgV56ud4acTfqEee?usp=sharing" target="_blank" rel="noopener noreferrer">
+                Nuestra biblioteca gratuita
+            </a>
+            <p>Añade libros que tengas de administración a esta carpeta para que podamos ampliar la biblioteca.</p>
+        </aside>
     </div>
 </section>
 
