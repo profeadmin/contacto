@@ -3,8 +3,23 @@
     "area": "Desarrollo administrativo",
     "titulo": "Fundamentos de la administración",
     "icono": "sitemap",
-    "descripcion": "",
-    "clases": []
+    "descripcion": "Este curso está dirigido a estudiantes de administración, a personas que ya desempeñan funciones administrativas y a quienes desean vincularse a una organización o poner en marcha un negocio. A lo largo de la asignatura, los participantes se familiarizan con los conceptos, las teorías y las prácticas de la administración, así como con los desafíos y las oportunidades que surgen al aplicarlas en distintos tipos de organizaciones.",
+    "clases": [
+      "Antecedentes históricos de la administración",
+      "Conceptos básicos de la administración",
+      "Toma de decisiones en las organizaciones",
+      "Funciones de la administración — Planeación",
+      "Funciones de la administración — Organización",
+      "Funciones de la administración — Dirección I",
+      "Funciones de la administración — Dirección II",
+      "Funciones de la administración — Integración de personal",
+      "Funciones de la administración — Control",
+      "Entorno externo de las organizaciones",
+      "Grupos y equipos de trabajo",
+      "Responsabilidad, autoridad y poder",
+      "Desarrollo organizacional",
+      "Innovación y cambio organizacional"
+    ]
   },
   {
     "area": "Desarrollo administrativo",
