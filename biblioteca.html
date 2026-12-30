@@ -51,6 +51,8 @@ body:has(dialog[open]){overflow:hidden}
  header{font-size:.82rem;gap:.5rem}
  .row h2{font-size:1rem}
 }
+#copies{display:flex;gap:1rem;flex-wrap:wrap}
+.text-cover{padding:1rem;text-align:center;background:linear-gradient(145deg,#136c60,#073f3c);color:#fff4dd;font:600 clamp(.85rem,1.4vw,1.1rem)/1.35 Poppins,sans-serif;overflow-wrap:anywhere;box-shadow:inset 7px 0 #ffb575}
 </style>
 </head>
 <body>
@@ -60,7 +62,7 @@ body:has(dialog[open]){overflow:hidden}
 <section class="intro">
 <div class="container">
 <h1>Biblioteca <span>gratuita</span> de administración</h1>
-<p>Busca por título, autor o área. Pulsa una portada para leer el libro en línea o descargar gratis el PDF. Los archivos de la biblioteca son de solo lectura.</p>
+<p>Busca por título, autor o área. Pulsa una portada para leer el libro en línea o descargar el archivo gratis. Los archivos de la biblioteca son de solo lectura.</p>
 <div class="tools">
 <input type="search" id="query" placeholder="Buscar por título o autor" aria-label="Buscar por título o autor">
 <select id="area" aria-label="Área de conocimiento"><option value="">Todas las áreas</option></select>
@@ -80,11 +82,11 @@ body:has(dialog[open]){overflow:hidden}
 <div class="links">
 <a class="btn btn-primary" id="download" target="_blank" rel="noopener">Descargar PDF ↓</a>
 <a id="view" target="_blank" rel="noopener">Abrir en Drive ↗</a>
-<a id="other" target="_blank" rel="noopener" hidden>Otra copia ↗</a>
+<span id="copies"></span>
 </div>
-<iframe title="Vista previa del PDF en Google Drive" allowfullscreen></iframe>
+<iframe title="Vista previa del archivo en Google Drive" allowfullscreen></iframe>
 </dialog>
-<script src="assets/js/libros.js?v=121"></script>
+<script src="assets/js/libros.js?v=164"></script>
 <script>
 const el = id => document.getElementById(id);
 const reader = document.querySelector('dialog');
@@ -96,8 +98,16 @@ function openBook(book) {
   el('by').textContent = book.author;
   el('download').href = 'https://drive.google.com/uc?export=download&id=' + book.id;
   el('view').href = file(book.id) + '/view';
-  el('other').hidden = !book.other;
-  if (book.other) el('other').href = file(book.other) + '/view';
+  el('download').textContent = 'Descargar ' + (book.format || 'PDF') + ' ↓';
+  const copies = book.copies || (book.other ? [book.other] : []);
+  el('copies').replaceChildren(...copies.map((id, i) => {
+    const link = document.createElement('a');
+    link.href = file(id) + '/view';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = copies.length === 1 ? 'Otra copia ↗' : 'Copia ' + (i + 2) + ' ↗';
+    return link;
+  }));
   frame.src = file(book.id) + '/preview';
   reader.showModal();
 }
@@ -109,9 +119,15 @@ const cards = books.map(book => {
   card.className = 'book';
   card.innerHTML = '<span class="cover"><img loading="lazy" alt="" referrerpolicy="no-referrer"></span><small></small><strong></strong><span class="author"></span>';
   const image = card.querySelector('img');
-  image.onerror = () => image.parentElement.textContent = 'Leer PDF ↗';
-  image.src = book.cover || 'https://drive.google.com/thumbnail?id=' + book.id + '&sz=w400';
-  card.querySelector('small').textContent = book.area;
+  function textCover() {
+    const cover = card.querySelector('.cover');
+    cover.classList.add('text-cover');
+    cover.textContent = book.title;
+  }
+  image.onerror = textCover;
+  if (book.textCover) textCover();
+  else image.src = book.cover || 'https://drive.google.com/thumbnail?id=' + book.id + '&sz=w400';
+  card.querySelector('small').textContent = book.area + (book.format ? ' · ' + book.format : '');
   card.querySelector('strong').textContent = book.title;
   card.querySelector('.author').textContent = book.author;
   card.onclick = () => openBook(book);

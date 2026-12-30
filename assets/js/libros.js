@@ -1,5 +1,283 @@
 const books = [
   {
+    "title": "Explicación de la gestión organizacional",
+    "author": "Business Explained",
+    "area": "Administración",
+    "id": "12pvJ-uCMhDJX3EG0RYqQHO1coBoVnbxj"
+  },
+  {
+    "title": "Organización de empresas. Análisis, diseño y estructura",
+    "author": "Enrique Benjamín Franklin",
+    "area": "Administración",
+    "id": "1yMupb3O86LxSFyxgZHS-Ar-Q8PRvA4Vi"
+  },
+  {
+    "title": "Metodología de la investigación cuantitativa, cualitativa y redacción de la tesis",
+    "author": "Humberto Ñaupas Paitán y otros",
+    "area": "Investigación",
+    "id": "1ZfFjvPt2zT_SGdruT6p7549EzupGDp1V"
+  },
+  {
+    "title": "Administración estratégica · 8.ª ed.",
+    "author": "Charles W. L. Hill y Gareth R. Jones",
+    "area": "Estrategia",
+    "id": "1MAjtLAWqPfBSWmOyLeVlTOJWMl8E_JC4"
+  },
+  {
+    "title": "Sociología de las organizaciones. Programa 2013",
+    "author": "María Laura Pagani y Matías Eugenio Manuele",
+    "area": "Talento humano",
+    "id": "1JwHSZ3ONBFfb-iKZswHzYDOGrkSWJ_u1"
+  },
+  {
+    "title": "Administración de operaciones. Procesos y cadenas de valor",
+    "author": "Lee J. Krajewski, Larry P. Ritzman y Manoj K. Malhotra",
+    "area": "Operaciones y calidad",
+    "id": "1R65o-x0dba8ojYg0PTscVUukkStvR21r"
+  },
+  {
+    "title": "Desarrollo organizacional. Principios y aplicaciones",
+    "author": "Rafael Guízar Montúfar",
+    "area": "Talento humano",
+    "id": "10_gCA89_K3Ri_4vde-6Qa4irSFVdA_ZU"
+  },
+  {
+    "title": "Auditoría administrativa · 2.ª ed.",
+    "author": "Enrique Benjamín Franklin",
+    "area": "Administración",
+    "id": "18EQnB1Xi6JoYAb8P34kzFjbBQL4gpWbW"
+  },
+  {
+    "title": "Administración de recursos humanos. El capital humano de las empresas",
+    "author": "William B. Werther y Keith Davis",
+    "area": "Talento humano",
+    "id": "13Z9Fsr41cr5zS6fTaD1jLLdCch_9npye"
+  },
+  {
+    "title": "Sistemas de información gerencial · 14.ª ed.",
+    "author": "Kenneth C. Laudon y Jane P. Laudon",
+    "area": "Administración",
+    "id": "1cfDjRhHwa-T9hGsUnm3meJ8JZqB8FHhu"
+  },
+  {
+    "title": "La gerencia integral",
+    "author": "Jean-Paul Sallenave",
+    "area": "Estrategia",
+    "id": "1nMAH2cIi82RF6Ja3PAWDEtR_7BpH4vmu"
+  },
+  {
+    "title": "Curvas de aprendizaje. Unidad 5",
+    "author": "Autor por confirmar",
+    "area": "Operaciones y calidad",
+    "id": "1dmlJCb3MKo1od7rDCmHJ0Dvq7fskrnS9"
+  },
+  {
+    "title": "Niveles organizacionales y tramos de control",
+    "author": "Carmen Elena Linares y otros",
+    "area": "Administración",
+    "id": "1WhUD1XADlbb414pILQNIn9P0mPM5Kv3I"
+  },
+  {
+    "title": "Guía de acompañamiento. Planes de estudios por competencias",
+    "author": "Ministerio de Educación del Perú",
+    "area": "Talento humano",
+    "id": "1ukE9ci41NiWgyFaPcEwd0XkxnEhnLCmD"
+  },
+  {
+    "title": "Manual de desarrollo de competencias",
+    "author": "EUSA",
+    "area": "Talento humano",
+    "id": "1X56imCokZkKW-hplcuyrmRaQQv82oCKZ"
+  },
+  {
+    "title": "25 preguntas típicas en una entrevista de trabajo",
+    "author": "Bolsa de Trabajo UV",
+    "area": "Talento humano",
+    "id": "1RVdIqWT1LeULMdHSQJNYS6vDbNXMGgIc"
+  },
+  {
+    "title": "Catálogo de competencias transversales",
+    "author": "Universidad del País Vasco (UPV/EHU)",
+    "area": "Talento humano",
+    "id": "1mGCiBBCqGOP6f8-JTrHhHpsXhaDpaEDv"
+  },
+  {
+    "title": "Shopper marketing. Estrategias de mercado",
+    "author": "Georg August Krentzel",
+    "area": "Marketing",
+    "id": "1_Bzy2d6A1E9S3E1KjIJ4qqnWJBaCQD0p",
+    "copies": [
+      "16fA-Y_jpNTnhcwB_-5A6tOkL_GAdu8ZH"
+    ]
+  },
+  {
+    "title": "Shopper marketing. A nova estratégia integrada de marketing",
+    "author": "Rafael D’Andrea, Matheus Alberto Cônsoli y Leandro Angotti Guissoni",
+    "area": "Marketing",
+    "id": "1CtBBPlv2vU8BgbduPPq1iVT7q9KeTb2H",
+    "copies": [
+      "1ac2JZZuRR8daIKqiK4vajhV98-nhUwrv"
+    ]
+  },
+  {
+    "title": "Shopper marketing",
+    "author": "Anuor Aguilar",
+    "area": "Marketing",
+    "id": "1p5qyP8C0xZuSs9Brdvb5LmdfA69mYBwD",
+    "copies": [
+      "1eQRxjpVLRZmGIazSSQ6GXeLSH3LkMjDa"
+    ]
+  },
+  {
+    "title": "Marketing 5.0. Technology for Humanity",
+    "author": "Philip Kotler, Hermawan Kartajaya e Iwan Setiawan",
+    "area": "Marketing",
+    "id": "1imqKwiU7hwgFab-Xsss1geNLOdHp_XvE",
+    "copies": [
+      "1T8ZwlGRfIBMwu-YXYwvW4LUnELvhweBN"
+    ]
+  },
+  {
+    "title": "De cliente a fanático",
+    "author": "Anuor Aguilar",
+    "area": "Marketing",
+    "id": "1Ic2XqyvGZXscoveHdwgAdWRkhJaV3FTE",
+    "copies": [
+      "18SIritFOM2tPOHO8rux-j-Lpe53R9DZ6"
+    ]
+  },
+  {
+    "title": "Microeconomía. Versión para Latinoamérica",
+    "author": "Michael Parkin y Eduardo Loría",
+    "area": "Economía",
+    "id": "1P_ChDbNmBwCZMVoOpQXxbDTiYrXTCxL1"
+  },
+  {
+    "title": "El emprendedor de éxito",
+    "author": "Rafael Alcaraz Rodríguez",
+    "area": "Estrategia",
+    "id": "1nBDZmrmAfozGE2W5IHSKOiOahbtFF0iy"
+  },
+  {
+    "title": "Reglamento de trabajos de graduación",
+    "author": "Universidad Mariano Gálvez de Guatemala",
+    "area": "Investigación",
+    "id": "1mrvlttI9FAAAbmpg0MVy3po73h63ePaq"
+  },
+  {
+    "title": "Principios de administración de recursos humanos",
+    "author": "Secretaría de Seguridad Pública",
+    "area": "Talento humano",
+    "id": "14goZinW1708zlp0L5bj92i5te9sbuNYM"
+  },
+  {
+    "title": "Planeación. Administración turística",
+    "author": "Juliana Torres",
+    "area": "Administración",
+    "id": "1NA-omDxbJwEaI6-K7GS745ciaEKUffj6",
+    "format": "PPT"
+  },
+  {
+    "title": "Manual de administración de empresas",
+    "author": "Autor por confirmar",
+    "area": "Administración",
+    "id": "1o-d6UnlCV3_aytYx92d9Vqc1TM7fr9BV"
+  },
+  {
+    "title": "Inferencia estadística para economía y administración de empresas",
+    "author": "José M. Casas Sánchez",
+    "area": "Matemáticas y estadística",
+    "id": "1IVA8-t5ZmSqNWB3gAehYfsAZr6P_vl4o"
+  },
+  {
+    "title": "Fundamentos de administración. Parte 2",
+    "author": "Autor por confirmar",
+    "area": "Administración",
+    "id": "1mCI_7NIrax0a9OdlDs5CAclYGTjcueTf"
+  },
+  {
+    "title": "Administración financiera II",
+    "author": "Dacio Villarreal Samaniego",
+    "area": "Finanzas",
+    "id": "13C325pFW5CEfuihiJVYwzS5l-fuYJlTJ"
+  },
+  {
+    "title": "Administración · archivo 1",
+    "author": "Stephen P. Robbins",
+    "area": "Administración",
+    "id": "1svbZn0-vRiSmaEcLBUIRd2uQSoDrCV6o",
+    "textCover": true
+  },
+  {
+    "title": "Administración. Un enfoque basado en competencias · capítulos 1 y 2",
+    "author": "Don Hellriegel, Susan E. Jackson y John W. Slocum",
+    "area": "Administración",
+    "id": "1nyyEaYN3tv1fwxZCML2FNF3o6_IgFL6a",
+    "textCover": true
+  },
+  {
+    "title": "Administración. Una perspectiva global",
+    "author": "Harold Koontz y Heinz Weihrich",
+    "area": "Administración",
+    "id": "1ZNkelmOt6sXDaS3H31U5DmWEjo-n4nlZ"
+  },
+  {
+    "title": "Administración · archivo 2",
+    "author": "Stephen P. Robbins",
+    "area": "Administración",
+    "id": "1EE3Wm7CS4jC5VwD5CNl5zCbmHGyqoP9A",
+    "textCover": true
+  },
+  {
+    "title": "Administración financiera. PERLAS para directivos",
+    "author": "Consejo Mundial de Cooperativas de Crédito",
+    "area": "Finanzas",
+    "id": "1ZGihV6xymmGrX1_1LI8UGS9kEgh3wCAt"
+  },
+  {
+    "title": "Administración contemporánea",
+    "author": "Gareth R. Jones y Jennifer M. George",
+    "area": "Administración",
+    "id": "1VWeirusy6LNOilgsdHjohh9K6PYKll2f",
+    "textCover": true
+  },
+  {
+    "title": "Administración exitosa de proyectos",
+    "author": "Jack Gido y James P. Clements",
+    "area": "Estrategia",
+    "id": "1ImoylotXEVNx_ZQDCea0JXHfwiIel0jP"
+  },
+  {
+    "title": "Administración estratégica y análisis competitivo de Michael Porter",
+    "author": "Universidad Autónoma del Estado de México",
+    "area": "Estrategia",
+    "id": "1PR6ZWDS3QDPnV5-u3OKF3enpNtzOHMc_"
+  },
+  {
+    "title": "Administración del estado. Aplicaciones y sesiones web",
+    "author": "Autor por confirmar",
+    "area": "Sistemas de información",
+    "id": "1Xgh24ssJFgDNAFKC3npYkUaUSw9t3dtp"
+  },
+  {
+    "title": "Administración de producción y operaciones",
+    "author": "Norman Gaither y Greg Frazier",
+    "area": "Operaciones y calidad",
+    "id": "14Lr1g8KLiPw5etp50B_0MqqUmersGsbu"
+  },
+  {
+    "title": "Administración de empresas y organización de la producción",
+    "author": "Universidad de Jaén",
+    "area": "Operaciones y calidad",
+    "id": "1ZO-CuTP-S5LLVbfqt9IC72WxRO7RTaXt"
+  },
+  {
+    "title": "Administración. Teoría, proceso y práctica · 3.ª ed.",
+    "author": "Idalberto Chiavenato",
+    "area": "Administración",
+    "id": "1moaUoe_rGZE5iW2GbwsuMFHXKdxiAUE_"
+  },
+  {
     "title": "Manual de prácticas de administración pecuaria",
     "author": "Iliana del Carmen Daniel Rentería",
     "area": "Administración",
@@ -81,7 +359,10 @@ const books = [
     "title": "Administración · 10.ª ed.",
     "author": "Stephen P. Robbins y Mary Coulter",
     "area": "Administración",
-    "id": "1rxspnM7SkYyNKT9VI5QtWq468p8xt_tY"
+    "id": "1rxspnM7SkYyNKT9VI5QtWq468p8xt_tY",
+    "copies": [
+      "1DrvcpfhMsPEavxmUCNtyaA_W3yGD1He5"
+    ]
   },
   {
     "title": "Administración y gerencia en salud",
@@ -94,7 +375,10 @@ const books = [
     "author": "Agustín Reyes Ponce",
     "area": "Administración",
     "id": "14hdUdvglZ5cSmBY41ZE_zrTxdeIZjp7f",
-    "cover": "assets/portadas/reyes.jpg"
+    "cover": "assets/portadas/reyes.jpg",
+    "copies": [
+      "1c77EXYvvZRXlAiG5mFziZtSrPvQk1-Ma"
+    ]
   },
   {
     "title": "Administración de los sistemas de información",
@@ -112,7 +396,11 @@ const books = [
     "title": "Administración de recursos humanos · 5.ª ed.",
     "author": "Idalberto Chiavenato",
     "area": "Talento humano",
-    "id": "1eNDCyQFuIXE_KG0uXOtZljVL2jtoeJJ7"
+    "id": "1eNDCyQFuIXE_KG0uXOtZljVL2jtoeJJ7",
+    "copies": [
+      "150RZErERUWhWnG_Oi4Gt_yFAHErUSSUr",
+      "1rAR68qV44BXlTTyGNVkshAUsgiE1iDiF"
+    ]
   },
   {
     "title": "Contabilidad básica · 4.ª ed.",
@@ -281,7 +569,10 @@ const books = [
     "title": "Matemáticas aplicadas a la administración y a la economía · 5.ª ed.",
     "author": "Jagdish C. Arya y Robin W. Lardner",
     "area": "Matemáticas y estadística",
-    "id": "1Q8cTa_invlgjB_8ZhUTf1wjkLhigVGUu"
+    "id": "1Q8cTa_invlgjB_8ZhUTf1wjkLhigVGUu",
+    "copies": [
+      "1d_YE-ovbMJSfl4dO5Mv_IADBLwIlqj6T"
+    ]
   },
   {
     "title": "Ingeniería industrial. Métodos, estándares y diseño del trabajo",
@@ -341,7 +632,10 @@ const books = [
     "title": "Matemáticas para administración y economía",
     "author": "Ernest F. Haeussler Jr. y Richard S. Paul",
     "area": "Matemáticas y estadística",
-    "id": "1QO2wQsCvg3foQrunRLxvXExX3J9HQTDj"
+    "id": "1QO2wQsCvg3foQrunRLxvXExX3J9HQTDj",
+    "copies": [
+      "1Zgba_DmEh8UWWQLd_svWC55qQz6XRAdE"
+    ]
   },
   {
     "title": "Negocios internacionales",
@@ -414,7 +708,10 @@ const books = [
     "title": "Introducción a la teoría general de la administración",
     "author": "Idalberto Chiavenato",
     "area": "Administración",
-    "id": "1zyN3xcqzWiEYGGIbCblZSzN1i4IlOyNJ"
+    "id": "1zyN3xcqzWiEYGGIbCblZSzN1i4IlOyNJ",
+    "copies": [
+      "1jgoiykC9cn-GE8Sm-iQsq5uaNf6g-PHe"
+    ]
   },
   {
     "title": "Control estadístico de la calidad y Seis Sigma",
@@ -600,7 +897,10 @@ const books = [
     "title": "Administración de operaciones. Producción y cadena de suministros",
     "author": "Richard B. Chase, F. Robert Jacobs y Nicholas J. Aquilano",
     "area": "Operaciones y calidad",
-    "id": "1unG70LTBYMTEv1WMtltwYvTGCVcLF9Hp"
+    "id": "1unG70LTBYMTEv1WMtltwYvTGCVcLF9Hp",
+    "copies": [
+      "1pTU50GotD3_eBLKX59KcN-QPyjSI1HNt"
+    ]
   },
   {
     "title": "Calidad total y productividad · 3.ª ed.",
